@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstatePro — Find Your Place in Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="dot"></span>EstatePro</a>
+    <nav class="nav-links">
+      <a href="index.html" data-nav="buy">Buy</a>
+      <a href="index.html" data-nav="rent">Rent</a>
+      <a href="#" data-nav="sell">Sell</a>
+      <a href="#" data-nav="agents">Agents</a>
+      <a href="#" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#" class="btn-ghost" style="display:none">Sign In</a>
+      <a href="#" class="btn btn-primary" data-nav="sell"><i class="fa-solid fa-house"></i> List Property</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" data-nav="buy">Buy</a><a href="index.html" data-nav="rent">Rent</a><a href="#" data-nav="sell">Sell</a><a href="#" data-nav="agents">Agents</a><a href="#" data-nav="contact">Contact</a>
+    <a href="#" class="btn btn-primary" data-nav="sell">List Property</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Karachi's Most Trusted Listings</span>
+    <h1>Find Your Place in Karachi</h1>
+    <p>Search verified homes, condos, and rentals across the city — with pricing you can trust and agents you can reach.</p>
+
+    <div class="search-card">
+      <div class="field">
+        <label>Location</label>
+        <i class="fa-solid fa-location-dot ic"></i>
+        <input type="text" id="searchLocation" placeholder="Search by City, Address or ZIP">
+      </div>
+      <div class="field">
+        <label>Price Range</label>
+        <i class="fa-solid fa-sack-dollar ic"></i>
+        <select id="filterPrice">
+          <option value="any">Any Price</option>
+          <option value="0-300000">$0 – $300k</option>
+          <option value="300000-600000">$300k – $600k</option>
+          <option value="600000-1000000">$600k – $1M</option>
+          <option value="1000000-999999999">$1M+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Bedrooms</label>
+        <i class="fa-solid fa-bed ic"></i>
+        <select id="filterBeds">
+          <option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Bathrooms</label>
+        <i class="fa-solid fa-bath ic"></i>
+        <select id="filterBaths">
+          <option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Property Type</label>
+        <i class="fa-solid fa-building ic"></i>
+        <select id="filterType">
+          <option value="any">Any Type</option><option value="house">House</option><option value="apartment">Apartment</option><option value="villa">Villa</option><option value="townhouse">Townhouse</option>
+        </select>
+      </div>
+      <button class="search-btn" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </div>
+
+    <div class="trust-bar">
+      <span><i class="fa-solid fa-circle-check"></i> <strong class="count" data-target="15200" data-suffix="+">0</strong> Verified Listings</span>
+      <span class="sep">•</span>
+      <span><i class="fa-solid fa-star"></i> <strong class="count" data-target="4.9" data-decimal="1">0</strong> Average Rating</span>
+      <span class="sep">•</span>
+      <span><i class="fa-solid fa-user-shield"></i> <strong class="count" data-target="500" data-suffix="+">0</strong> Licensed Agents</span>
+      <span class="sep">•</span>
+      <span><i class="fa-solid fa-lock"></i> Zero Hidden Fees</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED LISTINGS -->
+<section class="section" id="listings">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Featured Properties</h2>
+        <p>Hand-verified listings across Karachi, updated daily by our team.</p>
+      </div>
+      <div class="chip-row">
+        <span class="chip active" data-status="all">All</span>
+        <span class="chip" data-status="sale">For Sale</span>
+        <span class="chip" data-status="rent">For Rent</span>
+        <span class="chip" data-status="new">New</span>
+      </div>
+    </div>
+
+    <div class="grid" id="listingsGrid">
+
+      <!-- Card 1 -->
+      <a href="property-detail.html" class="card" data-status="sale" data-price="485000" data-beds="3" data-baths="2" data-type="villa" data-location="Downtown Karachi 3 Bed 2 Bath Modern Villa">
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1706808849802-8f876ade0d1f?auto=format&fit=crop&w=900&q=80" alt="Modern Villa">
+          <span class="badge">For Sale</span>
+          <button class="save-btn"><i class="fa-regular fa-heart"></i></button>
+          <span class="verified-seal"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </div>
+        <div class="card-body">
+          <div class="card-price">$485,000</div>
+          <div class="card-title">3 Bed 2 Bath Modern Villa</div>
+          <div class="card-loc"><i class="fa-solid fa-location-dot"></i>Downtown Karachi, PK</div>
+          <div class="card-specs">
+            <span><i class="fa-solid fa-bed"></i>3 Bed</span>
+            <span><i class="fa-solid fa-bath"></i>2 Bath</span>
+            <span><i class="fa-solid fa-ruler-combined"></i>1,850 sqft</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="property-detail.html" class="card" data-status="sale" data-price="720000" data-beds="4" data-baths="3" data-type="house" data-location="Clifton Karachi 4 Bed Luxury Family Home">
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1655961539194-fc970b063bc5?auto=format&fit=crop&w=900&q=80" alt="Luxury Family Home">
+          <span class="badge">For Sale</span>
+          <button class="save-btn"><i class="fa-regular fa-heart"></i></button>
+          <span class="verified-seal"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </div>
+        <div class="card-body">
+          <div class="card-price">$720,000</div>
+          <div class="card-title">4 Bed Luxury Family Home</div>
+          <div class="card-loc"><i class="fa-solid fa-location-dot"></i>Clifton, Karachi, PK</div>
+          <div class="card-specs">
+            <span><i class="fa-solid fa-bed"></i>4 Bed</span>
+            <span><i class="fa-solid fa-bath"></i>3 Bath</span>
+            <span><i class="fa-solid fa-ruler-combined"></i>2,600 sqft</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="property-detail.html" class="card" data-status="rent" data-price="1250" data-beds="2" data-baths="2" data-type="apartment" data-location="DHA Phase 6 Karachi 2 Bed Modern Apartment">
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1764722870631-877f5c694b76?auto=format&fit=crop&w=900&q=80" alt="Modern Apartment">
+          <span class="badge rent">For Rent</span>
+          <button class="save-btn"><i class="fa-regular fa-heart"></i></button>
+          <span class="verified-seal"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </div>
+        <div class="card-body">
+          <div class="card-price">$1,250<small>/mo</small></div>
+          <div class="card-title">2 Bed Modern Apartment</div>
+          <div class="card-loc"><i class="fa-solid fa-location-dot"></i>DHA Phase 6, Karachi, PK</div>
+          <div class="card-specs">
+            <span><i class="fa-solid fa-bed"></i>2 Bed</span>
+            <span><i class="fa-solid fa-bath"></i>2 Bath</span>
+            <span><i class="fa-solid fa-ruler-combined"></i>1,100 sqft</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="property-detail.html" class="card" data-status="sale" data-price="980000" data-beds="5" data-baths="4" data-type="house" data-location="Sea View Karachi 5 Bed Waterfront Estate">
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1496328488450-9c5c5d555148?auto=format&fit=crop&w=900&q=80" alt="Waterfront Estate">
+          <span class="badge">For Sale</span>
+          <button class="save-btn"><i class="fa-regular fa-heart"></i></button>
+          <span class="verified-seal"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </div>
+        <div class="card-body">
+          <div class="card-price">$980,000</div>
+          <div class="card-title">5 Bed Waterfront Estate</div>
+          <div class="card-loc"><i class="fa-solid fa-location-dot"></i>Sea View, Karachi, PK</div>
+          <div class="card-specs">
+            <span><i class="fa-solid fa-bed"></i>5 Bed</span>
+            <span><i class="fa-solid fa-bath"></i>4 Bath</span>
+            <span><i class="fa-solid fa-ruler-combined"></i>3,800 sqft</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 5 -->
+      <a href="property-detail.html" class="card" data-status="rent" data-price="850" data-beds="0" data-baths="1" data-type="apartment" data-location="Saddar Karachi Studio Loft Downtown">
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1737898415581-7dea57a1905b?auto=format&fit=crop&w=900&q=80" alt="Studio Loft">
+          <span class="badge rent">For Rent</span>
+          <button class="save-btn"><i class="fa-regular fa-heart"></i></button>
+          <span class="verified-seal"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </div>
+        <div class="card-body">
+          <div class="card-price">$850<small>/mo</small></div>
+          <div class="card-title">Studio Loft Downtown</div>
+          <div class="card-loc"><i class="fa-solid fa-location-dot"></i>Saddar, Karachi, PK</div>
+          <div class="card-specs">
+            <span><i class="fa-solid fa-bed"></i>Studio</span>
+            <span><i class="fa-solid fa-bath"></i>1 Bath</span>
+            <span><i class="fa-solid fa-ruler-combined"></i>650 sqft</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 6 -->
+      <a href="property-detail.html" class="card" data-status="sale" data-price="560000" data-beds="3" data-baths="2" data-type="townhouse" data-location="Gulshan-e-Iqbal Karachi 3 Bed Contemporary Townhouse">
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1756541790216-2b23c9113e43?auto=format&fit=crop&w=900&q=80" alt="Contemporary Townhouse">
+          <span class="badge">For Sale</span>
+          <button class="save-btn"><i class="fa-regular fa-heart"></i></button>
+          <span class="verified-seal"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </div>
+        <div class="card-body">
+          <div class="card-price">$560,000</div>
+          <div class="card-title">3 Bed Contemporary Townhouse</div>
+          <div class="card-loc"><i class="fa-solid fa-location-dot"></i>Gulshan-e-Iqbal, Karachi, PK</div>
+          <div class="card-specs">
+            <span><i class="fa-solid fa-bed"></i>3 Bed</span>
+            <span><i class="fa-solid fa-bath"></i>2 Bath</span>
+            <span><i class="fa-solid fa-ruler-combined"></i>2,050 sqft</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY ESTATEPRO -->
+<section class="section why">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Built On Trust</h2>
+        <p>Every listing is verified and every agent is licensed — so you can search with confidence.</p>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon"><i class="fa-solid fa-shield-check"></i></div>
+        <h3>Verified Listings</h3>
+        <p>Every property is inspected and confirmed by our team before it goes live.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon em"><i class="fa-solid fa-id-card"></i></div>
+        <h3>Licensed Agents</h3>
+        <p>Work directly with vetted, licensed real estate professionals across Karachi.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><i class="fa-solid fa-lock"></i></div>
+        <h3>Secure & Transparent</h3>
+        <p>Clear pricing, no hidden fees, and secure document handling at every step.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon em"><i class="fa-solid fa-headset"></i></div>
+        <h3>24/7 Support</h3>
+        <p>Our support team is always one call away, whenever you need help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cta-banner">
+      <div>
+        <h2>Are you an agent or homeowner?</h2>
+        <p>List your property with EstatePro and reach thousands of verified buyers and renters across Karachi.</p>
+      </div>
+      <a href="#" class="btn btn-primary" style="background:#10b981;" data-nav="sell"><i class="fa-solid fa-plus"></i> List Your Property</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo"><span class="dot"></span>EstatePro</div>
+        <p>Karachi's most trusted platform for buying, renting, and selling verified homes.</p>
+        <div class="footer-social">
+          <a href="#" class="js-soon" data-soon="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="js-soon" data-soon="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="js-soon" data-soon="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="js-soon" data-soon="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#" class="js-soon" data-soon="About Us">About Us</a></li>
+          <li><a href="#" class="js-soon" data-soon="Careers">Careers</a></li>
+          <li><a href="#" class="js-soon" data-soon="Press">Press</a></li>
+          <li><a href="#" data-nav="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Listings</h4>
+        <ul>
+          <li><a href="index.html" data-nav="buy">Buy a Home</a></li>
+          <li><a href="index.html" data-nav="rent">Rent a Home</a></li>
+          <li><a href="#" data-nav="sell">Sell Your Home</a></li>
+          <li><a href="#" data-nav="agents">Find Agents</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#" class="js-soon" data-soon="Privacy Policy">Privacy Policy</a></li>
+          <li><a href="#" class="js-soon" data-soon="Terms of Service">Terms of Service</a></li>
+          <li><a href="#" class="js-soon" data-soon="Cookie Policy">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EstatePro. All rights reserved.</span>
+      <span>Made for Karachi, Pakistan</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
